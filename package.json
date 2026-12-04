@@ -1,0 +1,18 @@
+{
+  "name": "turnsync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "발표순서 · 타이머 — GitHub Pages 정적 웹앱 + 선택형 Cloudflare Worker 릴레이",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.mjs",
+    "serve": "python3 -m http.server 8080 --bind 127.0.0.1",
+    "relay": "node worker/dev-server.mjs 8787",
+    "peerserver": "node tests/e2e/peer-server.mjs 9000",
+    "e2e": "python3 tests/e2e/run_e2e.py"
+  },
+  "devDependencies": {
+    "peer": "^1.0.2",
+    "peerjs": "^1.5.4"
+  }
+}

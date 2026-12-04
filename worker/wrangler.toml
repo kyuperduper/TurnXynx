@@ -1,0 +1,20 @@
+name = "turnsync-relay"
+main = "index.js"
+compatibility_date = "2024-11-01"
+
+# 방 상태 저장소 (Durable Object). 무료 플랜에서도 SQLite 기반 DO 를 쓸 수 있다.
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "RoomDurableObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomDurableObject"]
+
+# ── KV 로만 쓰고 싶을 때 ─────────────────────────────────────────────
+# Durable Object 바인딩([[durable_objects.bindings]] 와 [[migrations]])을 지우고
+# 아래 주석을 풀면 KV 저장소로 동작한다. (읽기 지연은 조금 더 있음)
+#
+# [[kv_namespaces]]
+# binding = "TURNSYNC_KV"
+# id = "<wrangler kv namespace create TURNSYNC_KV 로 받은 id>"

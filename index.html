@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ko" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<meta name="description" content="TurnSync — 발표 순서를 정하고 남은 시간을 모든 화면에서 함께 보는 실시간 발표 타이머.">
+<title>TurnSync · 발표순서 타이머</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="vendor/fonts/turnsync-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="vendor/peerjs.min.js" defer></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 32 32">
+    <rect x="2.5" y="2.5" width="27" height="27" rx="9" fill="currentColor" opacity=".12"/>
+    <path d="M16 8.5a7.5 7.5 0 1 0 7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M16 11.5V16l3.4 2.2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="23.5" cy="8.5" r="2.2" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v11m0-11 4 4m-4-4-4 4M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 13.5a7.8 7.8 0 0 0 0-3l1.7-1.3-2-3.4-2 .8a7.8 7.8 0 0 0-2.6-1.5L14.2 3h-4l-.3 2.1A7.8 7.8 0 0 0 7.3 6.6l-2-.8-2 3.4 1.7 1.3a7.8 7.8 0 0 0 0 3L3.3 14.8l2 3.4 2-.8a7.8 7.8 0 0 0 2.6 1.5l.3 2.1h4l.3-2.1a7.8 7.8 0 0 0 2.6-1.5l2 .8 2-3.4-1.7-1.3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V5.8c0-1 .8-1.8 1.8-1.8H9M15 4h3.2c1 0 1.8.8 1.8 1.8V9m0 6v3.2c0 1-.8 1.8-1.8 1.8H15m-6 0H5.8c-1 0-1.8-.8-1.8-1.8V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M17 4h4v4M3 20 21 4M21 16v4h-4M15 15l6 5M3 4l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13M10 11v5m4-5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 6.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.4a3.2 3.2 0 0 1 0 6.2M17 14.2c2 .5 3.3 2.1 3.7 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14.5 6.5l3 3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 8H4V3M4.5 8.5A8 8 0 1 1 4 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ── 랜딩 ─────────────────────────────────────────────────────────── -->
+<main id="landing" class="landing" hidden>
+  <header class="topbar topbar-landing">
+    <div class="brand">
+      <span class="brand-mark"><svg class="icon"><use href="#i-mark"/></svg></span>
+      <span class="brand-text"><strong>TurnSync</strong><small>발표순서 · 타이머</small></span>
+    </div>
+    <button id="landingTheme" class="icon-btn" title="테마 전환" aria-label="테마 전환"><svg class="icon"><use href="#i-theme"/></svg></button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <p class="eyebrow-pill"><svg class="icon"><use href="#i-bolt"/></svg> 실시간 공유 타이머</p>
+        <h1>발표 순서, 공정하게.<br><span>남은 시간은 모두 함께.</span></h1>
+        <p class="hero-sub">명단만 넣고 링크를 공유하세요. 순서를 섞고 타이머를 시작하면 참가자 화면도 같은 순간에 움직입니다.</p>
+
+        <form id="createForm" class="create-card">
+          <label class="field">
+            <span>발표 제목 <em>선택</em></span>
+            <input id="roomTitle" type="text" maxlength="60" placeholder="예: 12월 팀 데모데이" autocomplete="off">
+          </label>
+          <div class="field">
+            <span>발표자 1인당 시간</span>
+            <div class="segmented" id="landingPresets" role="group" aria-label="발표 시간">
+              <button type="button" data-sec="60">1분</button>
+              <button type="button" data-sec="180">3분</button>
+              <button type="button" data-sec="300" class="is-active">5분</button>
+              <button type="button" data-sec="600">10분</button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" data-testid="create-room" type="submit">
+            방 만들기
+            <svg class="icon"><use href="#i-share"/></svg>
+          </button>
+          <p class="micro">설치 없이 브라우저에서 바로. 링크를 받은 사람은 앱 없이 순서만 봅니다.</p>
+        </form>
+
+        <form id="joinForm" class="join-card">
+          <label for="joinCode">초대받았나요?</label>
+          <div class="join-row">
+            <input id="joinCode" type="text" inputmode="text" autocapitalize="characters" maxlength="6" placeholder="방 코드 6자리" autocomplete="off" aria-label="방 코드">
+            <button class="btn btn-ghost" type="submit">참가</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="hero-preview" aria-hidden="true">
+        <div class="preview-stack">
+          <div class="preview-card preview-back"></div>
+          <div class="preview-card preview-front">
+            <div class="preview-top">
+              <span class="phase-pill" data-phase="running">발표 중</span>
+              <span class="preview-count">3 / 8</span>
+            </div>
+            <p class="label">지금 발표</p>
+            <p class="preview-name">김서연</p>
+            <div class="preview-timer">02:41</div>
+            <div class="progress"><div class="progress-fill" style="width:54%"></div></div>
+            <p class="preview-next">다음 <strong>박준호</strong></p>
+            <ul class="preview-list">
+              <li class="is-done"><span>1</span>이하늘</li>
+              <li class="is-done"><span>2</span>최민지</li>
+              <li class="is-current"><span>3</span>김서연</li>
+              <li><span>4</span>박준호</li>
+            </ul>
+          </div>
+          <div class="preview-badge"><i></i> P2P 연결됨 <span>7</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ul class="features">
+    <li><svg class="icon"><use href="#i-users"/></svg><strong>모두 같은 화면</strong><span>호스트가 누르면 참가자 타이머도 즉시 따라옵니다.</span></li>
+    <li><svg class="icon"><use href="#i-shuffle"/></svg><strong>공정한 순서</strong><span>한 번에 섞고, 남은 순서만 다시 섞습니다.</span></li>
+    <li><svg class="icon"><use href="#i-expand"/></svg><strong>화면공유에 딱</strong><span>발표 화면 모드로 크게 띄워 Zoom에 공유하세요.</span></li>
+  </ul>
+</main>
+
+<!-- ── 앱 ───────────────────────────────────────────────────────────── -->
+<div id="app" class="app" data-role="host" hidden>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="TurnSync 처음으로">
+      <span class="brand-mark"><svg class="icon"><use href="#i-mark"/></svg></span>
+      <span class="brand-text"><strong>TurnSync</strong><small id="brandSub">발표순서 · 타이머</small></span>
+    </a>
+    <div class="topbar-right">
+      <button id="roomChip" class="chip" title="방 코드 복사" aria-label="방 코드 복사">
+        <span class="chip-dot"></span><span id="roomCode">······</span>
+      </button>
+      <span id="statusBadge" class="status-pill" data-status="connecting" role="status" title="연결 상태" aria-label="연결 상태">
+        <i></i><span id="statusLabel">연결 중…</span><span id="peerCount" class="peer-count" hidden></span>
+      </span>
+      <button id="btnStage" class="icon-btn hide-sm" title="발표 화면 (화면공유용)" aria-label="발표 화면"><svg class="icon"><use href="#i-expand"/></svg></button>
+      <button id="btnTheme" class="icon-btn" title="테마 전환" aria-label="테마 전환"><svg class="icon"><use href="#i-theme"/></svg></button>
+      <button id="btnSettings" class="icon-btn" title="설정" aria-label="설정"><svg class="icon"><use href="#i-gear"/></svg></button>
+      <button id="btnShare" class="btn btn-primary btn-compact" data-testid="share">
+        <svg class="icon"><use href="#i-share"/></svg><span>공유</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card stage">
+      <div class="stage-top">
+        <span class="phase-pill" id="phasePill" data-phase="idle">시작 전</span>
+        <span class="stage-count" id="progressText">0 / 0</span>
+        <span class="stage-room" id="stageRoom">······</span>
+        <span class="stage-title" id="titleText"></span>
+      </div>
+
+      <div class="speaker-block">
+        <p class="label">지금 발표</p>
+        <h1 id="speakerName" class="speaker-name" data-testid="speaker-name" aria-live="polite" aria-atomic="true">—</h1>
+        <p class="next-up" id="nextUp">명단을 추가해 주세요</p>
+      </div>
+
+      <div class="timer" id="timerBox" data-tone="normal">
+        <div class="timer-main">
+          <span class="timer-readout" id="timer" data-testid="timer">05:00</span>
+          <span class="timer-unit" id="timerUnit">남은 시간</span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="발표 진행" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="timer-meta">
+          <span id="extraTag" class="extra-tag" hidden>+1분 추가</span>
+          <span id="endEstimate" class="muted"></span>
+        </div>
+      </div>
+
+      <div class="controls" id="hostControls">
+        <button class="btn btn-primary btn-lg" id="btnStart" data-testid="start">
+          <svg class="icon"><use href="#i-bolt"/></svg><span id="startLabel">시작</span>
+        </button>
+        <button class="btn btn-ghost" id="btnExtend" data-testid="extend">+1분</button>
+        <button class="btn btn-ghost" id="btnComplete" data-testid="complete">완료 &amp; 다음</button>
+        <button class="icon-btn" id="btnUndo" title="방금 완료 되돌리기" aria-label="되돌리기" hidden><svg class="icon"><use href="#i-undo"/></svg></button>
+      </div>
+
+      <div class="participant-note" id="participantNote" hidden>
+        <svg class="icon"><use href="#i-users"/></svg>
+        <p>호스트가 순서와 타이머를 조작합니다. 화면은 실시간으로 함께 바뀝니다.</p>
+        <button class="btn btn-ghost btn-sm" id="btnRetry" hidden>다시 연결</button>
+      </div>
+
+      <div class="stage-foot">
+        <div class="presets" id="presets" role="group" aria-label="발표 시간">
+          <button type="button" data-sec="60" data-testid="preset-60">1분</button>
+          <button type="button" data-sec="180">3분</button>
+          <button type="button" data-sec="300" class="is-active">5분</button>
+          <button type="button" data-sec="600">10분</button>
+        </div>
+        <p class="stage-hint" id="stageHint">이름을 추가하면 순서가 만들어집니다.</p>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="card queue-card">
+        <div class="card-head">
+          <h2>발표 순서 <span class="count" id="queueCount" data-testid="queue-count">0</span></h2>
+          <div class="card-actions">
+            <button class="btn btn-quiet btn-sm" id="btnShuffle" data-testid="shuffle" title="남은 순서 섞기">
+              <svg class="icon"><use href="#i-shuffle"/></svg><span>섞기</span>
+            </button>
+            <button class="icon-btn sm" id="btnBulk" title="여러 명 한 번에 추가" aria-label="여러 명 추가"><svg class="icon"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+        <ol class="queue-list" id="queueList" data-testid="queue"></ol>
+        <div class="empty" id="emptyQueue">
+          <p>아직 발표자가 없어요.</p>
+          <span>이름을 넣으면 순서표가 바로 만들어집니다.</span>
+        </div>
+        <form class="add-row" id="addForm" autocomplete="off">
+          <input id="addInput" data-testid="add-input" type="text" maxlength="40" placeholder="발표자 이름" aria-label="발표자 이름">
+          <button class="btn btn-primary btn-sm" data-testid="add-btn" type="submit">추가</button>
+        </form>
+        <p class="hint" id="queueHint">쉼표나 줄바꿈으로 여러 명을 한 번에 넣을 수 있어요.</p>
+      </section>
+
+      <section class="card history-card" id="historyCard" hidden>
+        <div class="card-head">
+          <h2>발표 기록 <span class="count" id="historyCount">0</span></h2>
+          <button class="btn btn-quiet btn-sm" id="btnClearHistory">지우기</button>
+        </div>
+        <ul class="history-list" id="historyList"></ul>
+      </section>
+
+      <section class="card tip-card" id="tipCard">
+        <h2><svg class="icon"><use href="#i-expand"/></svg> 화면공유 팁</h2>
+        <p>발표 화면 모드로 크게 띄운 뒤 Zoom에서 <strong>화면 공유 → 창</strong>을 고르면 순서와 타이머가 깔끔하게 보입니다.</p>
+        <button class="btn btn-ghost btn-sm" id="btnStage2">발표 화면 열기</button>
+      </section>
+    </aside>
+  </main>
+
+  <div class="mobile-bar" id="mobileBar">
+    <button class="btn btn-primary" id="mStart" data-testid="m-start">시작</button>
+    <button class="btn btn-ghost" id="mExtend">+1분</button>
+    <button class="btn btn-ghost" id="mComplete">완료</button>
+  </div>
+</div>
+
+<!-- ── 발표 화면(화면공유용) ─────────────────────────────────────────── -->
+<section id="stageScreen" class="stage-screen" hidden aria-label="발표 화면">
+  <div class="ss-top">
+    <span class="ss-room"><i class="live-dot"></i><span id="ssRoom">····</span></span>
+    <span class="ss-phase" id="ssPhase">발표 중</span>
+    <button class="btn btn-ghost btn-sm" id="ssExit">나가기</button>
+  </div>
+  <div class="ss-main">
+    <p class="ss-label">지금 발표</p>
+    <h1 class="ss-name" id="ssName">—</h1>
+    <div class="ss-timer" id="ssTimer">05:00</div>
+    <div class="ss-progress"><div class="ss-fill" id="ssFill"></div></div>
+    <p class="ss-next" id="ssNext"></p>
+  </div>
+  <ol class="ss-strip" id="ssStrip"></ol>
+  <div class="ss-controls" id="ssControls">
+    <button class="btn btn-primary" id="ssStart">시작</button>
+    <button class="btn btn-ghost" id="ssExtend">+1분</button>
+    <button class="btn btn-ghost" id="ssComplete">완료 &amp; 다음</button>
+  </div>
+</section>
+
+<!-- ── 모달 ─────────────────────────────────────────────────────────── -->
+<div class="modal" id="shareModal" hidden data-testid="share-modal">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <header class="modal-head">
+      <h3 id="shareTitle">초대 링크</h3>
+      <button class="icon-btn" data-close aria-label="닫기"><svg class="icon"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="share-grid">
+      <div class="qr-wrap">
+        <div class="qr-box" id="qrBox" data-testid="qr"></div>
+        <p>휴대폰 카메라로 스캔</p>
+      </div>
+      <div class="share-fields">
+        <div class="share-code">
+          <span class="field-label">방 코드</span>
+          <div class="code-row">
+            <strong id="shareCode">······</strong>
+            <button class="icon-btn sm" data-copy-target="shareCode" aria-label="방 코드 복사"><svg class="icon"><use href="#i-copy"/></svg></button>
+          </div>
+        </div>
+        <label class="field-label" for="shareLink">참가자 링크</label>
+        <div class="copy-row">
+          <input id="shareLink" data-testid="share-link" type="text" readonly>
+          <button class="btn btn-primary btn-sm" id="copyLink" data-testid="copy-link">
+            <svg class="icon"><use href="#i-copy"/></svg><span>복사</span>
+          </button>
+        </div>
+        <div id="hostLinkBlock">
+          <label class="field-label" for="hostLink">관리자 링크 <em>호스트만</em></label>
+          <div class="copy-row">
+            <input id="hostLink" type="text" readonly>
+            <button class="icon-btn sm" data-copy-target="hostLink" aria-label="관리자 링크 복사"><svg class="icon"><use href="#i-copy"/></svg></button>
+          </div>
+        </div>
+        <p class="hint">참가자 링크를 받은 사람은 순서와 남은 시간을 함께 봅니다. 관리자 링크로는 순서를 바꿀 수 있으니 공유하지 마세요.</p>
+      </div>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn btn-danger-quiet btn-sm" id="btnNewRoom">새 방 만들기</button>
+      <button class="btn btn-ghost btn-sm" data-close>닫기</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <header class="modal-head">
+      <h3 id="settingsTitle">설정</h3>
+      <button class="icon-btn" data-close aria-label="닫기"><svg class="icon"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="settings-body">
+      <label class="field">
+        <span>릴레이 Worker URL <em>선택</em></span>
+        <input id="workerInput" type="url" placeholder="https://turnsync-relay.내계정.workers.dev" autocomplete="off" spellcheck="false">
+        <small>P2P가 막히는 망에서도 동작하게 합니다. 비워 두면 P2P만 사용합니다.</small>
+      </label>
+      <label class="field">
+        <span>PeerJS 서버 <em>고급</em></span>
+        <input id="peerInput" type="text" placeholder="기본: PeerJS 공식 클라우드" autocomplete="off" spellcheck="false">
+        <small>자체 시그널링 서버를 쓸 때 <code>호스트:포트</code> 형식으로 입력하세요.</small>
+      </label>
+      <label class="switch-row">
+        <span><strong>P2P 직접 연결</strong><small>끄면 처음부터 릴레이만 사용합니다.</small></span>
+        <input type="checkbox" id="p2pToggle" checked>
+      </label>
+      <label class="switch-row">
+        <span><strong>소리 알림</strong><small>10초 남음과 종료 시 짧게 알립니다.</small></span>
+        <input type="checkbox" id="soundToggle" checked>
+      </label>
+      <label class="switch-row">
+        <span><strong>다음 발표 자동 시작</strong><small>완료 &amp; 다음을 누르면 바로 타이머가 시작됩니다.</small></span>
+        <input type="checkbox" id="autoStartToggle">
+      </label>
+      <label class="field">
+        <span>테마</span>
+        <div class="segmented" id="themeSeg" role="group" aria-label="테마">
+          <button type="button" data-theme-value="auto" class="is-active">자동</button>
+          <button type="button" data-theme-value="light">라이트</button>
+          <button type="button" data-theme-value="dark">다크</button>
+        </div>
+      </label>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn btn-ghost btn-sm" data-close>취소</button>
+      <button class="btn btn-primary btn-sm" id="saveSettings">저장하고 다시 연결</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="bulkModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bulkTitle">
+    <header class="modal-head">
+      <h3 id="bulkTitle">여러 명 한 번에</h3>
+      <button class="icon-btn" data-close aria-label="닫기"><svg class="icon"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="settings-body">
+      <label class="field">
+        <span>발표자 명단</span>
+        <textarea id="bulkInput" rows="7" placeholder="김서연&#10;박준호&#10;이하늘&#10;최민지" aria-label="발표자 명단"></textarea>
+        <small>줄바꿈·쉼표로 구분합니다. 번호(1. )와 불릿(- )은 자동으로 지웁니다.</small>
+      </label>
+      <p class="bulk-preview" id="bulkPreview">0명</p>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn btn-ghost btn-sm" data-close>취소</button>
+      <button class="btn btn-primary btn-sm" id="bulkAdd">명단 추가</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-card modal-small" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <header class="modal-head">
+      <h3 id="confirmTitle">새 방 만들기</h3>
+      <button class="icon-btn" data-close aria-label="닫기"><svg class="icon"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="settings-body">
+      <p class="confirm-text" id="confirmText">지금 방의 순서와 타이머가 사라집니다. 계속할까요?</p>
+    </div>
+    <footer class="modal-foot">
+      <button class="btn btn-ghost btn-sm" data-close>취소</button>
+      <button class="btn btn-danger btn-sm" id="confirmOk">새 방 만들기</button>
+    </footer>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+</body>
+</html>
