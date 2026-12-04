@@ -1,7 +1,7 @@
 /**
  * sync.js — 하이브리드 동기화 계층.
  *
- *   1) P2P 우선: PeerJS(WebRTC) 로 호스트 ↔ 참가자 직접 연결 (peerId = turnsync-<roomId>)
+ *   1) P2P 우선: PeerJS(WebRTC) 로 호스트 ↔ 참가자 직접 연결 (peerId = turnxynx-<roomId>)
  *   2) 폴백: Worker URL 이 있거나 P2P 가 3.5초 안에 붙지 않으면 Cloudflare Worker 릴레이(HTTP 폴링)
  *   3) 둘 다 없으면 호스트는 로컬 모드
  *
@@ -178,7 +178,7 @@ export class RoomSync {
   openHostPeer() {
     let peer;
     try {
-      peer = this.peerFactory(`turnsync-${this.roomId}`, this.peerConfig || {});
+      peer = this.peerFactory(`turnxynx-${this.roomId}`, this.peerConfig || {});
     } catch (error) {
       this.hostPeerFailed(error);
       return;
@@ -368,7 +368,7 @@ export class RoomSync {
       peer.on('open', () => {
         if (settled) return;
         try {
-          conn = peer.connect(`turnsync-${this.roomId}`, { reliable: true, serialization: 'json' });
+          conn = peer.connect(`turnxynx-${this.roomId}`, { reliable: true, serialization: 'json' });
         } catch {
           finish(false);
           return;

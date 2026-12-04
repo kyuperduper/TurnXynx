@@ -1,9 +1,9 @@
-/* TurnSync — 발표순서 · 타이머
+/* TurnXynx — 발표순서 · 타이머
    따뜻한 종이 톤 + 잉크 블루. 화면공유에서 멀리서도 읽히는 타이포가 기준. */
 
 @font-face {
-  font-family: "TurnSync Mono";
-  src: url("vendor/fonts/turnsync-mono.woff2") format("woff2");
+  font-family: "TurnXynx Mono";
+  src: url("vendor/fonts/turnxynx-mono.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -41,7 +41,7 @@
   --radius-xs: 9px;
   --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Pretendard Variable",
           "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
-  --mono: "TurnSync Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, "Liberation Mono", monospace;
+  --mono: "TurnXynx Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, "Liberation Mono", monospace;
 }
 
 :root[data-theme="dark"] {

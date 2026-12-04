@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-TurnSync E2E 검수.
+TurnXynx E2E 검수.
 
 - 정적 서버 + 테스트용 시그널링 엔드포인트(/__sig/*)를 띄운다.
 - 실제 Cloudflare Worker 대신 같은 API 의 로컬 릴레이(worker/dev-server.mjs)를 띄운다.
@@ -30,8 +30,8 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[2]
 SHOTS = ROOT / "screenshots"
-PORT = int(os.environ.get("TURNSYNC_E2E_PORT", "8090"))
-RELAY_PORT = int(os.environ.get("TURNSYNC_RELAY_PORT", "8790"))
+PORT = int(os.environ.get("TURNXYNX_E2E_PORT", "8090"))
+RELAY_PORT = int(os.environ.get("TURNXYNX_RELAY_PORT", "8790"))
 ORIGIN = f"http://127.0.0.1:{PORT}"
 RELAY = f"http://127.0.0.1:{RELAY_PORT}"
 
@@ -436,7 +436,7 @@ def main() -> int:
                 expect(p2p_guest.locator("[data-testid=speaker-name]")).to_have_text("서지우", timeout=8000)
                 check(True, "P2P 로 상태 수신")
             except AssertionError:
-                diag = "({status: __turnsync.getStatus(), n: __turnsync.getState()?.speakers.length, conns: __fakePeer.connections.size, log: __fakePeer.log.slice(-12)})"
+                diag = "({status: __turnxynx.getStatus(), n: __turnxynx.getState()?.speakers.length, conns: __fakePeer.connections.size, log: __fakePeer.log.slice(-12)})"
                 print("   host:", p2p_host.evaluate(diag))
                 print("   guest:", p2p_guest.evaluate(diag))
                 check(False, "P2P 로 상태 수신")

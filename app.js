@@ -1,5 +1,5 @@
 /**
- * app.js — TurnSync 화면과 조작.
+ * app.js — TurnXynx 화면과 조작.
  * 상태 변경은 모두 core.js 의 순수 함수로 만들고, 그 결과를 sync 로 발행한다.
  */
 
@@ -43,13 +43,13 @@ import { RoomSync, STATUS, normalizeWorkerUrl, peerConfigFrom } from './sync.js'
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const STORE = {
-  theme: 'turnsync:theme',
-  sound: 'turnsync:sound',
-  p2p: 'turnsync:p2p',
-  worker: 'turnsync:worker',
-  peer: 'turnsync:peer',
-  recent: 'turnsync:recent',
-  room: (id) => `turnsync:room:${id}`,
+  theme: 'turnxynx:theme',
+  sound: 'turnxynx:sound',
+  p2p: 'turnxynx:p2p',
+  worker: 'turnxynx:worker',
+  peer: 'turnxynx:peer',
+  recent: 'turnxynx:recent',
+  room: (id) => `turnxynx:room:${id}`,
 };
 
 const ICONS = {
@@ -264,7 +264,7 @@ function init() {
   bindGlobal();
   registerServiceWorker();
   setInterval(tick, 200);
-  window.__turnsync = {
+  window.__turnxynx = {
     getState: () => app.state,
     getRole: () => app.role,
     getStatus: () => app.status,
@@ -340,7 +340,7 @@ function startHost(roomId, hostKey, state) {
   updateUrl({ room: roomId, host: hostKey, worker: app.workerUrl || undefined });
   startSync();
   renderAll();
-  document.title = `${state.title || '발표순서'} · TurnSync`;
+  document.title = `${state.title || '발표순서'} · TurnXynx`;
 }
 
 function startParticipant(roomId) {
@@ -359,7 +359,7 @@ function startParticipant(roomId) {
   els.tipCard.hidden = true;
   startSync();
   renderAll();
-  document.title = `참가자 · TurnSync`;
+  document.title = `참가자 · TurnXynx`;
 }
 
 function startSync() {

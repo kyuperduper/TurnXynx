@@ -1,4 +1,4 @@
-# TurnSync · 발표순서 · 타이머
+# TurnXynx · 발표순서 · 타이머
 
 발표 순서를 정하고, 남은 시간을 **모든 화면에서 같은 순간에** 보여 주는 웹앱입니다.
 설치도, 서버도 없이 GitHub Pages 정적 파일만으로 열립니다.
@@ -32,7 +32,7 @@
 ## 동작 방식 (하이브리드 동기화)
 
 GitHub Pages는 정적 파일만 서빙하므로 방 상태를 맞춰 줄 연결을 따로 둡니다.
-TurnSync는 **P2P 우선, 릴레이 폴백**으로 동작합니다.
+TurnXynx는 **P2P 우선, 릴레이 폴백**으로 동작합니다.
 
 ```
 호스트 브라우저 ──(WebRTC/PeerJS, 기본)── 참가자 브라우저
@@ -46,14 +46,14 @@ TurnSync는 **P2P 우선, 릴레이 폴백**으로 동작합니다.
 | P2P가 3.5초 안에 붙지 않거나 막힌 망, Worker URL이 설정됨 | `릴레이 연결됨` | Worker에 상태를 올리고 참가자는 폴링 |
 | 둘 다 없음(호스트만 사용) | `로컬 모드` | 이 브라우저에서만 동작 |
 
-- PeerJS 피어 ID는 `turnsync-<방코드>` 로 고정됩니다.
+- PeerJS 피어 ID는 `turnxynx-<방코드>` 로 고정됩니다.
 - 방 상태의 `endsAt`은 **호스트 시계** 기준입니다. 참가자는 `ping/pong`(P2P) 또는 Worker가 돌려주는 `hostNow`(릴레이)로 시계 오프셋을 구해 남은 시간을 계산합니다. 기기 시계가 달라도 같은 숫자가 보입니다.
 - Worker는 **선택 사항**입니다. 사내망에서 P2P가 막히거나, 호스트가 탭을 닫아도 참가자가 마지막 상태를 계속 보고 싶을 때 배포하세요.
 
 ## 빠른 시작 (로컬)
 
 ```bash
-cd TurnSync
+cd TurnXynx
 python3 -m http.server 8080
 # 브라우저에서 http://127.0.0.1:8080
 ```
@@ -70,20 +70,20 @@ python3 -m http.server 8080
 정적 파일만 있으므로 빌드 단계가 없습니다.
 
 1. GitHub에서 새 저장소를 만듭니다(무료 플랜에서 Pages를 쓰려면 **Public**).
-   - 빈 저장소 만들기: <https://github.com/new?name=TurnSync&description=TurnSync%20%E2%80%94%20%EB%B0%9C%ED%91%9C%EC%88%9C%EC%84%9C%C2%B7%ED%83%80%EC%9D%B4%EB%A8%B8&visibility=public>
+   - 빈 저장소 만들기: <https://github.com/new?name=TurnXynx&description=TurnXynx%20%E2%80%94%20%EB%B0%9C%ED%91%9C%EC%88%9C%EC%84%9C%C2%B7%ED%83%80%EC%9D%B4%EB%A8%B8&visibility=public>
 2. 이 폴더를 그대로 올립니다.
 
    ```bash
-   git remote add origin https://github.com/<아이디>/TurnSync.git
+   git remote add origin https://github.com/<아이디>/TurnXynx.git
    git push -u origin main
    ```
 
 3. 저장소 → **Settings → Pages** → Source: **Deploy from a branch**, Branch: **main / (root)** → Save
-4. 1~2분 뒤 `https://<아이디>.github.io/TurnSync/` 에서 열립니다.
+4. 1~2분 뒤 `https://<아이디>.github.io/TurnXynx/` 에서 열립니다.
 
 정적 파일을 크게 바꾼 뒤 방문자에게 즉시 반영하려면 `sw.js` 의 `VERSION` 값을 올려 주세요(서비스 워커 캐시).
 
-`index.html` 이 루트에 있으므로 별도 설정이 필요 없습니다. 하위 경로(`/TurnSync/`)에서도
+`index.html` 이 루트에 있으므로 별도 설정이 필요 없습니다. 하위 경로(`/TurnXynx/`)에서도
 모든 자산을 상대 경로로 불러옵니다.
 
 ## Cloudflare Worker 배포 (선택)
@@ -91,24 +91,24 @@ python3 -m http.server 8080
 P2P 폴백용 릴레이입니다. 무료 플랜으로 충분합니다(Durable Objects SQLite 또는 KV).
 
 ```bash
-cd TurnSync/worker
+cd TurnXynx/worker
 npm install -g wrangler        # 또는 npx wrangler
 wrangler login
 
 # Durable Object 그대로 배포 (wrangler.toml 기본값)
 wrangler deploy
-# → https://turnsync-relay.<계정>.workers.dev
+# → https://turnxynx-relay.<계정>.workers.dev
 ```
 
 - 앱에서 **설정(⚙) → 릴레이 Worker URL** 에 위 주소를 넣고 저장하면, 이후 공유 링크에
   `&worker=...` 가 붙어 참가자도 자동으로 릴레이를 사용합니다.
-- 또는 링크에 직접 `?worker=https://turnsync-relay.<계정>.workers.dev` 를 붙여도 됩니다.
+- 또는 링크에 직접 `?worker=https://turnxynx-relay.<계정>.workers.dev` 를 붙여도 됩니다.
 
 **KV 로만 쓰고 싶다면** `worker/wrangler.toml` 에서 Durable Object 바인딩과 migrations 를 지우고
 KV 주석을 풀어 주세요.
 
 ```bash
-wrangler kv namespace create TURNSYNC_KV   # 출력된 id 를 toml 에 넣기
+wrangler kv namespace create TURNXYNX_KV   # 출력된 id 를 toml 에 넣기
 wrangler deploy
 ```
 
@@ -186,7 +186,7 @@ E2E는 정적 서버와 로컬 릴레이를 띄우고, 실제 브라우저 두 �
 ## 구조
 
 ```
-TurnSync/
+TurnXynx/
 ├── index.html          화면 마크업(랜딩 · 호스트/참가자 · 발표 화면 · 모달)
 ├── styles.css          디자인 시스템(라이트/다크, 반응형)
 ├── app.js              화면 상태·이벤트·렌더링
@@ -196,7 +196,7 @@ TurnSync/
 ├── sw.js               서비스 워커(앱 셸 캐시)
 ├── manifest.webmanifest
 ├── vendor/peerjs.min.js
-├── vendor/fonts/turnsync-mono.woff2   타이머 숫자 전용 서브셋(JetBrains Mono Bold)
+├── vendor/fonts/turnxynx-mono.woff2   타이머 숫자 전용 서브셋(JetBrains Mono Bold)
 ├── worker/index.js     Cloudflare Worker + Durable Object
 ├── worker/wrangler.toml
 ├── worker/dev-server.mjs

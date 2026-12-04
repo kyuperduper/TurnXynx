@@ -1,4 +1,4 @@
-name = "turnsync-relay"
+name = "turnxynx-relay"
 main = "index.js"
 compatibility_date = "2024-11-01"
 
@@ -16,5 +16,5 @@ new_sqlite_classes = ["RoomDurableObject"]
 # 아래 주석을 풀면 KV 저장소로 동작한다. (읽기 지연은 조금 더 있음)
 #
 # [[kv_namespaces]]
-# binding = "TURNSYNC_KV"
-# id = "<wrangler kv namespace create TURNSYNC_KV 로 받은 id>"
+# binding = "TURNXYNX_KV"
+# id = "<wrangler kv namespace create TURNXYNX_KV 로 받은 id>"

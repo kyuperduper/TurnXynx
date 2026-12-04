@@ -4,7 +4,7 @@ import handler, {
   handleRoomRequest, validatePost, validRoomId, shapeGet, RoomDurableObject,
 } from '../../worker/index.js';
 
-const ORIGIN = 'https://turnsync-relay.example.workers.dev';
+const ORIGIN = 'https://turnxynx-relay.example.workers.dev';
 
 function fakeStore() {
   const map = new Map();
@@ -136,7 +136,7 @@ test('Worker entry: CORS preflight 와 health', async () => {
   const health = await handler.fetch(new Request(`${ORIGIN}/health`), {});
   const data = await health.json();
   assert.equal(data.ok, true);
-  assert.equal(data.service, 'turnsync-relay');
+  assert.equal(data.service, 'turnxynx-relay');
   assert.equal(health.headers.get('Access-Control-Allow-Origin'), '*');
 });
 

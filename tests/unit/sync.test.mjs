@@ -70,13 +70,13 @@ test('호스트: 피어가 열리고 참가자가 붙으면 상태를 보내고 
   const state = makeState();
   sync.start(state);
   const peer = FakePeer.last;
-  assert.equal(peer.id, 'turnsync-AB12CD');
+  assert.equal(peer.id, 'turnxynx-AB12CD');
   assert.equal(sync.status, STATUS.CONNECTING);
 
   peer.emit('open');
   assert.equal(sync.status, STATUS.P2P_WAITING);
 
-  const conn = new FakeConn('turnsync-AB12CD');
+  const conn = new FakeConn('turnxynx-AB12CD');
   peer.emit('connection', conn);
   conn.open = true;
   conn.emit('open');
@@ -114,7 +114,7 @@ test('참가자: P2P 연결 후 시계 오프셋과 상태를 받는다', async 
   const peer = FakePeer.last;
   peer.emit('open');
   const conn = peer.conn;
-  assert.equal(peer.connectCalls[0], 'turnsync-AB12CD');
+  assert.equal(peer.connectCalls[0], 'turnxynx-AB12CD');
   conn.open = true;
   conn.emit('open');
   await pending;

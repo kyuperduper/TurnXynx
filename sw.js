@@ -1,7 +1,7 @@
-/* TurnSync 서비스 워커 — 앱 셸을 캐시해 오프라인에서도 순서표를 열 수 있게 한다.
+/* TurnXynx 서비스 워커 — 앱 셸을 캐시해 오프라인에서도 순서표를 열 수 있게 한다.
    배포 후 화면이 갱신되지 않으면 아래 VERSION 을 올리면 된다. */
 
-const VERSION = 'turnsync-v1';
+const VERSION = 'turnxynx-v1';
 const SHELL = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const SHELL = [
   './sync.js',
   './qr.js',
   './vendor/peerjs.min.js',
-  './vendor/fonts/turnsync-mono.woff2',
+  './vendor/fonts/turnxynx-mono.woff2',
   './icon.svg',
   './manifest.webmanifest',
 ];

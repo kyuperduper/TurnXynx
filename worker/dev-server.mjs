@@ -33,7 +33,7 @@ export function createRelayServer({ port = PORT } = {}) {
       return;
     }
     if (url.pathname === '/' || url.pathname === '/health') {
-      send(200, { ok: true, service: 'turnsync-relay-dev', now: Date.now(), rooms: rooms.size });
+      send(200, { ok: true, service: 'turnxynx-relay-dev', now: Date.now(), rooms: rooms.size });
       return;
     }
     const parts = url.pathname.split('/').filter(Boolean);
@@ -108,6 +108,6 @@ export function createRelayServer({ port = PORT } = {}) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const server = await createRelayServer({ port: PORT });
-  console.log(`turnSync relay (dev) → http://127.0.0.1:${PORT}`);
+  console.log(`turnXynx relay (dev) → http://127.0.0.1:${PORT}`);
   process.on('SIGTERM', () => server.close());
 }

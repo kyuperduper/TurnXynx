@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
-<meta name="description" content="TurnSync — 발표 순서를 정하고 남은 시간을 모든 화면에서 함께 보는 실시간 발표 타이머.">
-<title>TurnSync · 발표순서 타이머</title>
+<meta name="description" content="TurnXynx — 발표 순서를 정하고 남은 시간을 모든 화면에서 함께 보는 실시간 발표 타이머.">
+<title>TurnXynx · 발표순서 타이머</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" href="vendor/fonts/turnsync-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/turnxynx-mono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="vendor/peerjs.min.js" defer></script>
 <script type="module" src="app.js"></script>
@@ -47,7 +47,7 @@
   <header class="topbar topbar-landing">
     <div class="brand">
       <span class="brand-mark"><svg class="icon"><use href="#i-mark"/></svg></span>
-      <span class="brand-text"><strong>TurnSync</strong><small>발표순서 · 타이머</small></span>
+      <span class="brand-text"><strong>TurnXynx</strong><small>발표순서 · 타이머</small></span>
     </div>
     <button id="landingTheme" class="icon-btn" title="테마 전환" aria-label="테마 전환"><svg class="icon"><use href="#i-theme"/></svg></button>
   </header>
@@ -125,9 +125,9 @@
 <!-- ── 앱 ───────────────────────────────────────────────────────────── -->
 <div id="app" class="app" data-role="host" hidden>
   <header class="topbar">
-    <a class="brand" href="./" aria-label="TurnSync 처음으로">
+    <a class="brand" href="./" aria-label="TurnXynx 처음으로">
       <span class="brand-mark"><svg class="icon"><use href="#i-mark"/></svg></span>
-      <span class="brand-text"><strong>TurnSync</strong><small id="brandSub">발표순서 · 타이머</small></span>
+      <span class="brand-text"><strong>TurnXynx</strong><small id="brandSub">발표순서 · 타이머</small></span>
     </a>
     <div class="topbar-right">
       <button id="roomChip" class="chip" title="방 코드 복사" aria-label="방 코드 복사">
@@ -321,7 +321,7 @@
     <div class="settings-body">
       <label class="field">
         <span>릴레이 Worker URL <em>선택</em></span>
-        <input id="workerInput" type="url" placeholder="https://turnsync-relay.내계정.workers.dev" autocomplete="off" spellcheck="false">
+        <input id="workerInput" type="url" placeholder="https://turnxynx-relay.내계정.workers.dev" autocomplete="off" spellcheck="false">
         <small>P2P가 막히는 망에서도 동작하게 합니다. 비워 두면 P2P만 사용합니다.</small>
       </label>
       <label class="field">

@@ -1,5 +1,5 @@
 /**
- * TurnSync 릴레이 — Cloudflare Worker (선택형).
+ * TurnXynx 릴레이 — Cloudflare Worker (선택형).
  *
  * P2P(WebRTC)가 막히는 사내망·방화벽에서도 방 상태를 맞춰 주는 초경량 HTTP 저장소.
  *   GET    /health          → 서비스 상태
@@ -7,7 +7,7 @@
  *   POST   /room/:id        → 방 상태 저장(hostKey 필요, 최초 POST가 방을 만든다)
  *   DELETE /room/:id        → 방 삭제(hostKey 필요)
  *
- * 저장소는 Durable Object(ROOMS)를 우선 사용하고, 바인딩이 없으면 KV(TURNSYNC_KV),
+ * 저장소는 Durable Object(ROOMS)를 우선 사용하고, 바인딩이 없으면 KV(TURNXYNX_KV),
  * 둘 다 없으면 isolate 메모리를 쓴다(개발용, 재시작 시 사라짐).
  *
  * 호스트 시계 보정: POST 때 함께 보낸 hostNow(호스트 epoch ms)를 저장하고,
@@ -196,7 +196,7 @@ export default {
     const parts = url.pathname.split('/').filter(Boolean);
 
     if (url.pathname === '/' || url.pathname === '/health') {
-      return json({ ok: true, service: 'turnsync-relay', now: Date.now(), storage: env.ROOMS ? 'durable-object' : env.TURNSYNC_KV ? 'kv' : 'memory' });
+      return json({ ok: true, service: 'turnxynx-relay', now: Date.now(), storage: env.ROOMS ? 'durable-object' : env.TURNXYNX_KV ? 'kv' : 'memory' });
     }
     if (parts[0] !== 'room' || parts.length !== 2) {
       return json({ ok: false, error: 'not_found' }, 404);
@@ -219,7 +219,7 @@ export default {
       });
     }
 
-    if (env.TURNSYNC_KV) {
+    if (env.TURNXYNX_KV) {
       let body = null;
       if (['POST', 'DELETE'].includes(request.method)) {
         try {
@@ -234,9 +234,9 @@ export default {
         method: request.method,
         roomId,
         body,
-        read: (id) => env.TURNSYNC_KV.get(`room:${id}`, 'json'),
-        write: (id, record) => env.TURNSYNC_KV.put(`room:${id}`, JSON.stringify(record), { expirationTtl: ROOM_TTL_SECONDS }),
-        remove: (id) => env.TURNSYNC_KV.delete(`room:${id}`),
+        read: (id) => env.TURNXYNX_KV.get(`room:${id}`, 'json'),
+        write: (id, record) => env.TURNXYNX_KV.put(`room:${id}`, JSON.stringify(record), { expirationTtl: ROOM_TTL_SECONDS }),
+        remove: (id) => env.TURNXYNX_KV.delete(`room:${id}`),
       });
     }
 

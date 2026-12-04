@@ -25,7 +25,7 @@ test('QR: 짧은 텍스트는 버전 1~2를 고르고 크기가 맞는다', () =
 });
 
 test('QR: 파인더 패턴·타이밍·다크 모듈', () => {
-  const qr = encodeQR('https://kyuperduper.github.io/TurnSync/?room=AB12CD');
+  const qr = encodeQR('https://kyuperduper.github.io/TurnXynx/?room=AB12CD');
   const { modules, size } = qr;
   for (const [r0, c0] of [[0, 0], [0, size - 7], [size - 7, 0]]) {
     for (let i = 0; i < 7; i += 1) {
@@ -56,7 +56,7 @@ test('QR: 형식 정보가 M(00) + 선택한 마스크와 일치한다', () => {
 });
 
 test('QR: 버전 7 이상은 버전 정보 영역을 채운다', () => {
-  const longUrl = `https://example.com/TurnSync/?room=ABCDEF&x=${'a'.repeat(90)}`;
+  const longUrl = `https://example.com/TurnXynx/?room=ABCDEF&x=${'a'.repeat(90)}`;
   const qr = encodeQR(longUrl);
   assert.ok(qr);
   assert.ok(qr.version >= 7);
